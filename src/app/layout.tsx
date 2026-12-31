@@ -1,38 +1,31 @@
-import type { Metadata } from "next";
-import { Outfit, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fredoka } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-fredoka",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-  weight: ["500", "600", "700", "800", "900"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://surprise-klo.vercel.app"),
-  title: "A Summit Secret | An Alpine Invitation for Klodjana ⛰️",
-  description:
-    "A special invitation to conquer the breathtaking peaks of Albania together.",
+  title: "Psst, Klodjana…",
+  description: "Something small for the new year. Best seen slowly.",
+  robots: { index: false, follow: false },
   openGraph: {
-    title: "A Summit Secret | An Alpine Invitation for Klodjana ⛰️",
-    description: "Pack your boots. An alpine expedition awaits in Albania.",
-    images: ["/images/albanian_alps.jpg"],
+    title: "Psst, Klodjana…",
+    description: "Something small for the new year. Best seen slowly.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#030b1c",
 };
 
 export default function RootLayout({
@@ -41,10 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${playfair.variable} ${jakarta.variable}`}
-    >
+    <html lang="en" className={fredoka.variable}>
       <body>{children}</body>
     </html>
   );
